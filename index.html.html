@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your AI Growth System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C878;
+    --gold-dim: #7A6230;
+    --bg: #0A0A0C;
+    --surface: #111115;
+    --surface2: #18181E;
+    --surface3: #22222A;
+    --border: rgba(201,168,76,0.18);
+    --border-dim: rgba(255,255,255,0.06);
+    --text: #F0EDE4;
+    --text-muted: #8A8880;
+    --text-dim: #5A5855;
+    --green: #3DBA7A;
+    --green-dim: rgba(61,186,122,0.15);
+    --red: #E05252;
+    --blue: #4A9EE8;
+    --blue-dim: rgba(74,158,232,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(10,10,12,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-dim);
+    padding: 0 2rem;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: var(--gold);
+  }
+
+  .nav-steps {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+
+  .nav-step {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    color: var(--text-dim);
+    padding: 5px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+    white-space: nowrap;
+    text-transform: uppercase;
+  }
+
+  .nav-step:hover { color: var(--text-muted); }
+  .nav-step.active {
+    color: var(--gold);
+    border-color: var(--border);
+    background: rgba(201,168,76,0.06);
+  }
+
+  /* SECTIONS */
+  section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 2rem 4rem;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 960px;
+  }
+
+  /* HERO */
+  #hero {
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,0.08) 0%, transparent 70%);
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-eyebrow::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--gold-dim);
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 8vw, 88px);
+    line-height: 0.95;
+    letter-spacing: 1px;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+  }
+
+  h1 span { color: var(--gold); }
+
+  .hero-sub {
+    font-size: 17px;
+    color: var(--text-muted);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+
+  .problem-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border-dim);
+    border: 1px solid var(--border-dim);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 3rem;
+  }
+
+  .problem-item {
+    background: var(--surface);
+    padding: 1.5rem;
+    position: relative;
+  }
+
+  .problem-item::before {
+    content: attr(data-num);
+    position: absolute;
+    top: 1rem; right: 1rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--border-dim);
+    line-height: 1;
+  }
+
+  .problem-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--red);
+    font-family: 'DM Mono', monospace;
+    margin-bottom: 0.5rem;
+  }
+
+  .problem-item h3 {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+  }
+
+  .problem-item p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* SYSTEM OVERVIEW */
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-sub {
+    font-size: 15px;
+    color: var(--text-muted);
+    max-width: 500px;
+    margin-bottom: 3rem;
+  }
+
+  /* MODULES GRID */
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .module-card {
+    background: var(--surface);
+    border: 1px solid var(--border-dim);
+    border-radius: 16px;
+    padding: 1.75rem;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.25s, transform 0.2s;
+  }
+
+  .module-card:hover {
+    border-color: var(--border);
+    transform: translateY(-2px);
+  }
+
+  .module-card.featured {
+    grid-column: span 2;
+    border-color: rgba(201,168,76,0.3);
+    background: linear-gradient(135deg, var(--surface) 0%, rgba(201,168,76,0.04) 100%);
+  }
+
+  .module-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    line-height: 1;
+    color: var(--border-dim);
+    position: absolute;
+    top: 0.5rem; right: 1rem;
+    pointer-events: none;
+  }
+
+  .module-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-bottom: 1rem;
+  }
+
+  .icon-gold { background: rgba(201,168,76,0.12); }
+  .icon-green { background: rgba(61,186,122,0.12); }
+  .icon-blue { background: var(--blue-dim); }
+  .icon-purple { background: rgba(162,100,255,0.12); }
+
+  .module-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 0.75rem;
+  }
+
+  .tag-gold { background: rgba(201,168,76,0.1); color: var(--gold); }
+  .tag-green { background: rgba(61,186,122,0.1); color: var(--green); }
+  .tag-blue { background: var(--blue-dim); color: var(--blue); }
+  .tag-purple { background: rgba(162,100,255,0.1); color: #A264FF; }
+
+  .module-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 0.5px;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  .module-card p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    max-width: 360px;
+  }
+
+  .module-stats {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-dim);
+  }
+
+  .stat-item {}
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  /* FLOW / HOW IT WORKS */
+  .flow-wrapper {
+    position: relative;
+  }
+
+  .flow-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    position: relative;
+  }
+
+  .flow-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 0.5rem;
+    position: relative;
+  }
+
+  .flow-step:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    right: -10px;
+    top: 28px;
+    font-size: 18px;
+    color: var(--gold-dim);
+  }
+
+  .flow-bubble {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 0.75rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .flow-step h4 {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+    line-height: 1.3;
+  }
+
+  .flow-step p {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  /* RESULTS / ROI */
+  .results-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .results-left {}
+  .results-right {}
+
+  .roi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 16px;
+  }
+
+  .roi-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 1px;
+    color: var(--gold);
+    margin-bottom: 1.25rem;
+    text-transform: uppercase;
+  }
+
+  .roi-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-dim);
+    font-size: 13px;
+  }
+
+  .roi-row:last-child { border-bottom: none; }
+  .roi-row-label { color: var(--text-muted); }
+  .roi-row-val {
+    font-family: 'DM Mono', monospace;
+    font-weight: 500;
+    color: var(--green);
+  }
+
+  .roi-total {
+    background: var(--green-dim);
+    border: 1px solid rgba(61,186,122,0.2);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+  }
+
+  .roi-total-label { font-size: 13px; color: var(--green); font-weight: 500; }
+  .roi-total-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--green);
+    line-height: 1;
+  }
+
+  .scenario-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 1.5rem;
+  }
+
+  .tab-btn {
+    padding: 6px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--border-dim);
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .tab-btn:hover { border-color: var(--border); color: var(--text); }
+  .tab-btn.active {
+    background: rgba(201,168,76,0.1);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .metric-bar {
+    margin-bottom: 1rem;
+  }
+
+  .metric-bar-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 6px;
+    color: var(--text-muted);
+  }
+
+  .metric-bar-header span:last-child { color: var(--text); font-weight: 500; }
+
+  .bar-track {
+    height: 6px;
+    background: var(--surface3);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.8s ease;
+  }
+
+  .bar-gold { background: var(--gold); }
+  .bar-green { background: var(--green); }
+  .bar-blue { background: var(--blue); }
+
+  /* DASHBOARD PREVIEW */
+  .dashboard-preview {
+    background: var(--surface);
+    border: 1px solid var(--border-dim);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .dash-topbar {
+    background: var(--surface2);
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border-dim);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .dash-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .dash-live {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--green);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .live-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .dash-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border-dim);
+    border-bottom: 1px solid var(--border-dim);
+  }
+
+  .dash-metric {
+    background: var(--surface);
+    padding: 1rem 1.25rem;
+  }
+
+  .dash-metric-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-dim);
+    font-family: 'DM Mono', monospace;
+    margin-bottom: 4px;
+  }
+
+  .dash-metric-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 30px;
+    line-height: 1;
+    color: var(--text);
+  }
+
+  .dash-metric-delta {
+    font-size: 11px;
+    color: var(--green);
+    margin-top: 2px;
+  }
+
+  .dash-body {
+    padding: 1.25rem;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 12px;
+  }
+
+  .dash-chart-placeholder {
+    background: var(--surface2);
+    border-radius: 10px;
+    padding: 1rem;
+    height: 140px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .dash-chart-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-dim);
+    font-family: 'DM Mono', monospace;
+    margin-bottom: 0.5rem;
+  }
+
+  .chart-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 90px;
+    padding-top: 10px;
+  }
+
+  .chart-bar-item {
+    flex: 1;
+    border-radius: 4px 4px 0 0;
+    transition: opacity 0.2s;
+    min-width: 0;
+  }
+
+  .chart-bar-item:hover { opacity: 0.7; }
+
+  .dash-side {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .dash-mini-stat {
+    background: var(--surface2);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .dash-mini-label {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .dash-mini-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  /* PRICING */
+  #pricing {
+    background: radial-gradient(ellipse 60% 50% at 50% 100%, rgba(201,168,76,0.06) 0%, transparent 70%);
+  }
+
+  .pricing-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    padding: 3rem;
+    max-width: 680px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pricing-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .pricing-badge {
+    display: inline-block;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid var(--border);
+    color: var(--gold);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+  }
+
+  .pricing-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+    line-height: 1;
+  }
+
+  .pricing-sub {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 2.5rem;
+  }
+
+  .pricing-structure {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 2.5rem;
+  }
+
+  .price-block {
+    background: var(--surface2);
+    border-radius: 14px;
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .price-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    font-family: 'DM Mono', monospace;
+    margin-bottom: 0.5rem;
+  }
+
+  .price-amount {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+
+  .price-note {
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+
+  .includes-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-dim);
+    font-family: 'DM Mono', monospace;
+    margin-bottom: 1rem;
+  }
+
+  .include-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 16px;
+    margin-bottom: 2rem;
+  }
+
+  .include-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .check-icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--green-dim);
+    border: 1px solid rgba(61,186,122,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 10px;
+    color: var(--green);
+  }
+
+  .cta-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .btn-primary {
+    flex: 1;
+    background: var(--gold);
+    color: #0A0A0C;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    padding: 14px 20px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--gold-dim);
+    color: var(--text);
+  }
+
+  .guarantee-strip {
+    margin-top: 1.5rem;
+    padding: 1rem 1.25rem;
+    background: rgba(61,186,122,0.05);
+    border: 1px solid rgba(61,186,122,0.15);
+    border-radius: 10px;
+    font-size: 12px;
+    color: var(--green);
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  /* ANIMATIONS */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .delay-1 { transition-delay: 0.1s; }
+  .delay-2 { transition-delay: 0.2s; }
+  .delay-3 { transition-delay: 0.3s; }
+  .delay-4 { transition-delay: 0.4s; }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-dim), transparent);
+    margin: 0 2rem;
+  }
+
+  /* SCROLL INDICATOR */
+  .scroll-hint {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 720px) {
+    .modules-grid { grid-template-columns: 1fr; }
+    .module-card.featured { grid-column: span 1; }
+    .flow-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    .flow-step:not(:last-child)::after { display: none; }
+    .results-layout { grid-template-columns: 1fr; }
+    .dash-metrics { grid-template-columns: repeat(2, 1fr); }
+    .dash-body { grid-template-columns: 1fr; }
+    .pricing-structure { grid-template-columns: 1fr; }
+    .include-list { grid-template-columns: 1fr; }
+    .nav-steps { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">AI Growth OS</div>
+  <div class="nav-steps">
+    <div class="nav-step active" onclick="scrollTo('hero')">Overview</div>
+    <div class="nav-step" onclick="scrollTo('system')">The System</div>
+    <div class="nav-step" onclick="scrollTo('results')">Results</div>
+    <div class="nav-step" onclick="scrollTo('dashboard')">Dashboard</div>
+    <div class="nav-step" onclick="scrollTo('pricing')">Investment</div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-eyebrow">AI Automation System</div>
+    <h1 class="fade-in">STOP LOSING<br><span>REVENUE</span><br>TO SILENCE</h1>
+    <p class="hero-sub fade-in delay-1">Every missed call, unanswered review, and cold lead is revenue walking out the door. We plug the leaks — automatically.</p>
+
+    <div class="problem-strip fade-in delay-2">
+      <div class="problem-item" data-num="01">
+        <div class="problem-label">Problem</div>
+        <h3>Missed calls = lost jobs</h3>
+        <p>62% of callers won't leave a voicemail. They just call your competitor.</p>
+      </div>
+      <div class="problem-item" data-num="02">
+        <div class="problem-label">Problem</div>
+        <h3>No reviews = no trust</h3>
+        <p>78% of buyers check Google reviews before booking. You're invisible without them.</p>
+      </div>
+      <div class="problem-item" data-num="03">
+        <div class="problem-label">Problem</div>
+        <h3>Dead leads = dead money</h3>
+        <p>Your past customer list is worth thousands. It's sitting there doing nothing right now.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- THE SYSTEM -->
+<section id="system">
+  <div class="container">
+    <div class="section-label fade-in">The Solution</div>
+    <h2 class="fade-in">FIVE SYSTEMS.<br>ONE MACHINE.</h2>
+    <p class="section-sub fade-in delay-1">Everything runs automatically in the background while you focus on doing the work. No extra staff. No extra hours.</p>
+
+    <div class="modules-grid">
+
+      <div class="module-card fade-in delay-1">
+        <div class="module-num">01</div>
+        <div class="module-icon icon-gold">📲</div>
+        <div class="module-tag tag-gold">Missed Call Textback</div>
+        <h3>Never Lose a Lead Again</h3>
+        <p>The second someone calls and hangs up, they get an automated text within 60 seconds. Keeps them engaged, books them before they find someone else.</p>
+        <div class="module-stats">
+          <div class="stat-item">
+            <div class="stat-num">60s</div>
+            <div class="stat-label">Response time</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">~40%</div>
+            <div class="stat-label">Recovery rate</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">24/7</div>
+            <div class="stat-label">Always on</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="module-card fade-in delay-2">
+        <div class="module-num">02</div>
+        <div class="module-icon icon-green">⭐</div>
+        <div class="module-tag tag-green">Google Review Automation</div>
+        <h3>Build Your Reputation on Autopilot</h3>
+        <p>After every completed job, the system automatically sends a review request. Happy customers leave reviews. You build social proof without asking manually.</p>
+        <div class="module-stats">
+          <div class="stat-item">
+            <div class="stat-num">3–5x</div>
+            <div class="stat-label">More reviews</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">Auto</div>
+            <div class="stat-label">Triggered sends</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="module-card fade-in delay-1">
+        <div class="module-num">03</div>
+        <div class="module-icon icon-blue">🎬</div>
+        <div class="module-tag tag-blue">16-Piece Content System</div>
+        <h3>16 Posts. 1 Piece of Content.</h3>
+        <p>We take one piece of raw content — a job photo, a tip, a before/after — and turn it into 16 ready-to-post assets across platforms. Consistent presence without the time sink.</p>
+        <div class="module-stats">
+          <div class="stat-item">
+            <div class="stat-num">16x</div>
+            <div class="stat-label">Content output</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">Multi</div>
+            <div class="stat-label">Platform ready</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="module-card fade-in delay-2">
+        <div class="module-num">04</div>
+        <div class="module-icon icon-purple">🔁</div>
+        <div class="module-tag tag-purple">Lead Reactivation</div>
+        <h3>Turn Cold Leads Into Hot Cash</h3>
+        <p>We run a reactivation sequence through your existing contact list — past customers, old quotes, dead leads. On average, this alone pays for the entire system in the first 30 days.</p>
+        <div class="module-stats">
+          <div class="stat-item">
+            <div class="stat-num">30d</div>
+            <div class="stat-label">Typical ROI window</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">5–15%</div>
+            <div class="stat-label">Re-engagement rate</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="module-card featured fade-in delay-1">
+        <div class="module-num">05</div>
+        <div class="module-icon icon-gold">📊</div>
+        <div class="module-tag tag-gold">Live Results Dashboard</div>
+        <h3>See Everything. Know Everything.</h3>
+        <p>Every month you get a full quantifiable breakdown of what the system produced — calls recovered, reviews gained, content published, leads reactivated, and estimated revenue impact. No guessing. Just proof.</p>
+        <div class="module-stats">
+          <div class="stat-item">
+            <div class="stat-num">Real-time</div>
+            <div class="stat-label">Data tracking</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">Monthly</div>
+            <div class="stat-label">Report delivery</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">Full</div>
+            <div class="stat-label">ROI visibility</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- FLOW -->
+    <div style="margin-top: 3rem;">
+      <div class="section-label fade-in">How It Works</div>
+      <div class="flow-grid fade-in delay-1">
+        <div class="flow-step">
+          <div class="flow-bubble">🔌</div>
+          <h4>Connect</h4>
+          <p>We plug into your existing CRM & phone</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-bubble">⚙️</div>
+          <h4>Build</h4>
+          <p>Automations go live within days</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-bubble">🚀</div>
+          <h4>Launch</h4>
+          <p>Reactivation campaign hits your list first</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-bubble">📈</div>
+          <h4>Run</h4>
+          <p>System works 24/7 in background</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-bubble">📋</div>
+          <h4>Report</h4>
+          <p>Monthly results delivered to you</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- RESULTS -->
+<section id="results">
+  <div class="container">
+    <div class="section-label fade-in">Expected Outcomes</div>
+    <h2 class="fade-in">WHAT THIS<br>ACTUALLY DOES</h2>
+    <p class="section-sub fade-in delay-1">Conservative estimates based on typical home service businesses. Your numbers will vary — but this is the floor, not the ceiling.</p>
+
+    <div class="results-layout fade-in delay-1">
+      <div class="results-left">
+
+        <div class="roi-card">
+          <h3>Conservative Monthly Impact</h3>
+
+          <div class="scenario-tabs">
+            <button class="tab-btn active" onclick="setScenario(this, 'conservative')">Conservative</button>
+            <button class="tab-btn" onclick="setScenario(this, 'moderate')">Moderate</button>
+            <button class="tab-btn" onclick="setScenario(this, 'aggressive')">Strong</button>
+          </div>
+
+          <div class="roi-row">
+            <span class="roi-row-label">Missed calls recovered (avg. ticket $350)</span>
+            <span class="roi-row-val" id="recovered-val">+$1,050</span>
+          </div>
+          <div class="roi-row">
+            <span class="roi-row-label">Lead reactivation revenue (month 1)</span>
+            <span class="roi-row-val" id="reactivation-val">+$2,100</span>
+          </div>
+          <div class="roi-row">
+            <span class="roi-row-label">Reviews → additional inbound (est.)</span>
+            <span class="roi-row-val" id="reviews-val">+$700</span>
+          </div>
+          <div class="roi-row">
+            <span class="roi-row-label">Content-driven brand trust (est.)</span>
+            <span class="roi-row-val" id="content-val">+$500</span>
+          </div>
+
+          <div class="roi-total">
+            <div class="roi-total-label">Estimated Monthly Return</div>
+            <div class="roi-total-num" id="total-val">$4,350</div>
+          </div>
+        </div>
+
+        <div style="background: var(--surface); border: 1px solid var(--border-dim); border-radius: 14px; padding: 1.25rem;">
+          <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 0.75rem; font-family: 'DM Mono', monospace; text-transform: uppercase; letter-spacing: 1px;">Investment vs. Return</div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; font-size: 13px; border-bottom: 1px solid var(--border-dim);">
+            <span style="color: var(--text-muted);">Monthly investment</span>
+            <span style="font-family: 'DM Mono', monospace; color: var(--red);">-$1,000</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; font-size: 13px;">
+            <span style="color: var(--text-muted);">Estimated return</span>
+            <span style="font-family: 'DM Mono', monospace; color: var(--green);" id="return-compare">+$4,350</span>
+          </div>
+          <div style="margin-top: 0.75rem; background: rgba(201,168,76,0.08); border-radius: 8px; padding: 0.75rem 1rem; display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 12px; color: var(--gold);">Net monthly gain</span>
+            <span style="font-family: 'Bebas Neue', sans-serif; font-size: 24px; color: var(--gold);" id="net-val">$3,350</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="results-right">
+        <div style="background: var(--surface); border: 1px solid var(--border-dim); border-radius: 16px; padding: 1.75rem;">
+          <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 1.25rem; font-family: 'DM Mono', monospace; text-transform: uppercase; letter-spacing: 1px;">Performance Benchmarks</div>
+
+          <div class="metric-bar">
+            <div class="metric-bar-header">
+              <span>Missed Call Recovery Rate</span>
+              <span id="bar1-label">~40%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill bar-gold" id="bar1" style="width: 40%;"></div></div>
+          </div>
+
+          <div class="metric-bar">
+            <div class="metric-bar-header">
+              <span>Review Request → Response</span>
+              <span id="bar2-label">~28%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill bar-green" id="bar2" style="width: 28%;"></div></div>
+          </div>
+
+          <div class="metric-bar">
+            <div class="metric-bar-header">
+              <span>Reactivation Open Rate</span>
+              <span id="bar3-label">~62%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill bar-blue" id="bar3" style="width: 62%;"></div></div>
+          </div>
+
+          <div class="metric-bar">
+            <div class="metric-bar-header">
+              <span>Reactivation Conversion</span>
+              <span id="bar4-label">~8%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill bar-gold" id="bar4" style="width: 8%;"></div></div>
+          </div>
+
+          <div class="metric-bar">
+            <div class="metric-bar-header">
+              <span>Content Consistency Score</span>
+              <span>100%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill bar-green" style="width: 100%;"></div></div>
+          </div>
+        </div>
+
+        <div style="background: var(--surface2); border-radius: 12px; padding: 1.25rem; margin-top: 14px;">
+          <div style="font-size: 12px; color: var(--gold); font-weight: 500; margin-bottom: 0.5rem;">⚡ First 30 Days</div>
+          <p style="font-size: 13px; color: var(--text-muted); line-height: 1.6;">The lead reactivation campaign typically runs in week 2–3 and is designed to cover the setup fee alone. Many clients see positive ROI before month 1 is over.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- DASHBOARD PREVIEW -->
+<section id="dashboard">
+  <div class="container">
+    <div class="section-label fade-in">Monthly Reporting</div>
+    <h2 class="fade-in">YOUR NUMBERS,<br>EVERY MONTH</h2>
+    <p class="section-sub fade-in delay-1">No fluff reports. A live dashboard showing exactly what the system produced and what it's worth to your business.</p>
+
+    <div class="dashboard-preview fade-in delay-2">
+      <div class="dash-topbar">
+        <div class="dash-title">Business Growth Dashboard — May 2025</div>
+        <div class="dash-live"><div class="live-dot"></div>Live</div>
+      </div>
+
+      <div class="dash-metrics">
+        <div class="dash-metric">
+          <div class="dash-metric-label">Calls Recovered</div>
+          <div class="dash-metric-val">23</div>
+          <div class="dash-metric-delta">↑ +8 vs last month</div>
+        </div>
+        <div class="dash-metric">
+          <div class="dash-metric-label">Reviews Gained</div>
+          <div class="dash-metric-val">17</div>
+          <div class="dash-metric-delta">↑ +5 vs last month</div>
+        </div>
+        <div class="dash-metric">
+          <div class="dash-metric-label">Content Posts</div>
+          <div class="dash-metric-val">64</div>
+          <div class="dash-metric-delta">16 pieces × 4 weeks</div>
+        </div>
+        <div class="dash-metric">
+          <div class="dash-metric-label">Est. Revenue Added</div>
+          <div class="dash-metric-val" style="color: var(--gold);">$4.8K</div>
+          <div class="dash-metric-delta" style="color: var(--gold);">↑ ROI: 4.8x</div>
+        </div>
+      </div>
+
+      <div class="dash-body">
+        <div class="dash-chart-placeholder">
+          <div class="dash-chart-label">Monthly Recovery Trend</div>
+          <div class="chart-bars">
+            <div class="chart-bar-item" style="height: 35%; background: var(--surface3);"></div>
+            <div class="chart-bar-item" style="height: 42%; background: var(--surface3);"></div>
+            <div class="chart-bar-item" style="height: 38%; background: var(--surface3);"></div>
+            <div class="chart-bar-item" style="height: 55%; background: var(--surface3);"></div>
+            <div class="chart-bar-item" style="height: 48%; background: rgba(201,168,76,0.3);"></div>
+            <div class="chart-bar-item" style="height: 62%; background: rgba(201,168,76,0.3);"></div>
+            <div class="chart-bar-item" style="height: 70%; background: rgba(201,168,76,0.3);"></div>
+            <div class="chart-bar-item" style="height: 85%; background: var(--gold);"></div>
+          </div>
+        </div>
+        <div class="dash-side">
+          <div class="dash-mini-stat">
+            <div class="dash-mini-label">Avg. Response Time</div>
+            <div class="dash-mini-val" style="color: var(--green);">47s</div>
+          </div>
+          <div class="dash-mini-stat">
+            <div class="dash-mini-label">Google Rating</div>
+            <div class="dash-mini-val" style="color: var(--gold);">4.9 ★</div>
+          </div>
+          <div class="dash-mini-stat">
+            <div class="dash-mini-label">List Reactivated</div>
+            <div class="dash-mini-val" style="color: var(--blue);">12%</div>
+          </div>
+          <div class="dash-mini-stat">
+            <div class="dash-mini-label">Setup Month</div>
+            <div class="dash-mini-val">Month 3</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-label fade-in" style="text-align: center;">The Investment</div>
+    <h2 class="fade-in" style="text-align: center;">SIMPLE.<br>TRANSPARENT.<br>NO SURPRISES.</h2>
+
+    <div class="pricing-card fade-in delay-1">
+      <div class="pricing-badge">Full AI Growth System</div>
+      <div class="pricing-name">Everything Included</div>
+      <div class="pricing-sub">One system. Five automations. Measurable results every single month.</div>
+
+      <div class="pricing-structure">
+        <div class="price-block">
+          <div class="price-label">One-Time Setup</div>
+          <div class="price-amount">$3,000</div>
+          <div class="price-note">Build, configure & launch</div>
+        </div>
+        <div class="price-block">
+          <div class="price-label">Monthly Retainer</div>
+          <div class="price-amount">$1,000</div>
+          <div class="price-note">Management, content & reporting</div>
+        </div>
+      </div>
+
+      <div class="includes-label">What's Included</div>
+      <ul class="include-list">
+        <li><div class="check-icon">✓</div>Missed Call Textback System</li>
+        <li><div class="check-icon">✓</div>Google Review Automation</li>
+        <li><div class="check-icon">✓</div>16-Piece Monthly Content</li>
+        <li><div class="check-icon">✓</div>Lead Reactivation Campaign</li>
+        <li><div class="check-icon">✓</div>Live Results Dashboard</li>
+        <li><div class="check-icon">✓</div>GoHighLevel CRM Setup</li>
+        <li><div class="check-icon">✓</div>Ongoing Automation Management</li>
+        <li><div class="check-icon">✓</div>Monthly ROI Report</li>
+      </ul>
+
+      <div class="cta-row">
+        <button class="btn-primary">Move Forward →</button>
+        <button class="btn-secondary">Have Questions</button>
+      </div>
+
+      <div class="guarantee-strip">
+        🔒 &nbsp;The lead reactivation campaign in month 1 is designed to cover your setup fee. If it doesn't, we work for free until it does.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="scroll-hint">Scroll</div>
+
+<script>
+  // NAV ACTIVE STATE
+  const sections = ['hero','system','results','dashboard','pricing'];
+  const navSteps = document.querySelectorAll('.nav-step');
+
+  function scrollTo(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+  }
+
+  window.addEventListener('scroll', () => {
+    let current = 'hero';
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && window.scrollY >= el.offsetTop - 120) current = id;
+    });
+    navSteps.forEach((s, i) => {
+      s.classList.toggle('active', sections[i] === current);
+    });
+  });
+
+  // FADE IN ON SCROLL
+  const faders = document.querySelectorAll('.fade-in');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  faders.forEach(f => observer.observe(f));
+
+  // SCENARIO SWITCHER
+  const scenarios = {
+    conservative: {
+      recovered: '$1,050', reactivation: '$2,100', reviews: '$700', content: '$500',
+      total: '$4,350', net: '$3,350', returnCompare: '+$4,350',
+      b1: '40%', b2: '28%', b3: '62%', b4: '8%',
+      bw1: 40, bw2: 28, bw3: 62, bw4: 8
+    },
+    moderate: {
+      recovered: '$2,450', reactivation: '$4,200', reviews: '$1,400', content: '$1,200',
+      total: '$9,250', net: '$8,250', returnCompare: '+$9,250',
+      b1: '55%', b2: '38%', b3: '72%', b4: '14%',
+      bw1: 55, bw2: 38, bw3: 72, bw4: 14
+    },
+    aggressive: {
+      recovered: '$4,900', reactivation: '$8,400', reviews: '$3,500', content: '$2,800',
+      total: '$19,600', net: '$18,600', returnCompare: '+$19,600',
+      b1: '70%', b2: '52%', b3: '84%', b4: '22%',
+      bw1: 70, bw2: 52, bw3: 84, bw4: 22
+    }
+  };
+
+  function setScenario(btn, key) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const s = scenarios[key];
+    document.getElementById('recovered-val').textContent = s.recovered;
+    document.getElementById('reactivation-val').textContent = s.reactivation;
+    document.getElementById('reviews-val').textContent = s.reviews;
+    document.getElementById('content-val').textContent = s.content;
+    document.getElementById('total-val').textContent = s.total;
+    document.getElementById('net-val').textContent = s.net;
+    document.getElementById('return-compare').textContent = s.returnCompare;
+    document.getElementById('bar1-label').textContent = s.b1;
+    document.getElementById('bar2-label').textContent = s.b2;
+    document.getElementById('bar3-label').textContent = s.b3;
+    document.getElementById('bar4-label').textContent = s.b4;
+    document.getElementById('bar1').style.width = s.bw1 + '%';
+    document.getElementById('bar2').style.width = s.bw2 + '%';
+    document.getElementById('bar3').style.width = s.bw3 + '%';
+    document.getElementById('bar4').style.width = s.bw4 + '%';
+  }
+</script>
+</body>
+</html>
